@@ -1,0 +1,7 @@
+# pandoc-crossref: numbering and reference prefixes
+eqnPrefix: ["式", "式"]
+figPrefix: ["圖", "圖"]
+tblPrefix: ["表", "表"]
+secPrefix: ["第", "第"]
+linkReferences: true
+nameInLink: true

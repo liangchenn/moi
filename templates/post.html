@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="$if(lang)$$lang$$else$zh-Hant-TW$endif$">
+<head>
+${ head() }
+</head>
+<body class="$if(toc)$has-toc$endif$">
+${ header() }
+
+  <div class="layout">
+$if(toc)$
+    <aside class="toc" aria-label="目錄">
+      <details open>
+        <summary>目錄</summary>
+        $table-of-contents$
+      </details>
+    </aside>
+$endif$
+    <main>
+      <article>
+        <header class="page-header">
+          <h1 class="title">$title$$if(draft)$ <span class="badge">草稿</span>$endif$</h1>
+$if(subtitle)$
+          <p class="subtitle">$subtitle$</p>
+$endif$
+          <p class="meta">
+$if(date)$
+            <time datetime="$date$">$date$</time>
+$endif$
+$if(tags)$
+            <span class="tags">$for(tags)$<a class="tag" href="$root$tags.html#tag-$tags$">$tags$</a>$sep$ $endfor$</span>
+$endif$
+          </p>
+        </header>
+$body$
+$for(include-after)$
+$include-after$
+$endfor$
+      </article>
+    </main>
+  </div>
+
+${ footer() }
+</body>
+</html>

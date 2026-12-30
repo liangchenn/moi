@@ -1,0 +1,6 @@
+.DS_Store
+references/
+# Generated build data (lists, navigation, caches, draft preview)
+.build/
+# Private drafts: never committed, never published
+src/drafts/
