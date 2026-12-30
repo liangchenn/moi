@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>目標 · moi</title>
+  
+  
+  
+  <meta name="color-scheme" content="light dark">
+
+  <!-- Set the theme before the first paint so the page never flashes the wrong colours. -->
+  <script>
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem("theme"); } catch (e) {}
+      var theme = saved || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
+
+  <link rel="preload" href="../fonts/MesloLGS-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <script>
+    MathJax = {
+      loader: { load: ["[tex]/textmacros"] },
+      tex: { packages: { "[+]": ["textmacros"] } }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <script src="../js/site.js" defer></script></head>
+<body class="">
+  <header class="site-header">
+    <a class="site-name" href="../index.html">moi</a>
+    <nav class="site-nav">
+      <a href="../index.html">Home</a>
+      <a href="../blog.html" aria-current="page">Blog</a>
+      <a href="../tags.html">Tags</a>
+      <button class="theme-toggle" type="button" aria-label="切換深色／淺色主題" title="切換主題">
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+      </button>
+    </nav>
+  </header>
+  <div class="layout">
+    <main>
+      <article>
+        <header class="page-header">
+          <h1 class="title">目標</h1>
+          <p class="meta">
+            <time datetime="2026-12-30">2026-12-30</time>
+            <span class="tags"><a class="tag" href="../tags.html#tag-random">random</a></span>
+          </p>
+        </header>
+<h2 id="random">Random</h2>
+<p>第一篇紀錄。想要督促自己每週能夠閱讀與寫作，並在這邊紀錄我對事物的理解。因為想不太到該怎麼開頭，所以在這邊隨意地寫下全世界最糟糕的垃圾，這樣未來的自己應該就可以放心地寫了（？</p>
+<p>網站也很中二的用了喜歡的專輯來命名~</p>
+<h2 id="學習">學習</h2>
+<p>在今年突然對分布學習、生成模型<a href="#fn1" class="footnote-ref"
+id="fnref1"
+role="doc-noteref"><sup>1</sup></a>、因果推論有了興趣，不過感覺理解都好半吊子。先記錄一下想搞懂的主題跟想念的書：</p>
+<ul>
+<li>energy-based model</li>
+<li>Langevin Dynamic</li>
+<li>variational inference</li>
+<li>general state space model</li>
+<li>ESL</li>
+<li>Causal Modelling: What If</li>
+<li>survival analysis</li>
+<li>Asymptotic Statistics (by VDV)</li>
+<li>state space model</li>
+</ul>
+<p>究竟懶惰的我能不能完成上面至少一半？</p>
+<h2 id="section">67</h2>
+<p>要 2027 了，67</p>
+<section id="footnotes" class="footnotes footnotes-end-of-document"
+role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn1"><p>老師說 all generative models are MCMC in a sense。cool<a
+href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+<nav class="post-nav" aria-label="文章導覽">
+  <span class="post-nav-prev"></span>
+  <a class="post-nav-back" href="../blog.html">所有文章</a>
+  <span class="post-nav-next"></span>
+</nav>
+      </article>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <p>© 2026 moi · Built with Pandoc</p>
+  </footer></body>
+</html>
