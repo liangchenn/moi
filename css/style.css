@@ -615,6 +615,7 @@ section.footnotes hr { width: 100%; margin: 0 0 1rem; opacity: 0.4; }
 @media (max-width: 600px) {
   html { font-size: 100%; }
   .site-header, .layout { padding-left: 1.2rem; padding-right: 1.2rem; }
+  .site-nav { gap: 0.8rem; }
   h1.title { font-size: 1.7rem; }
   .post-list li { flex-direction: column; gap: 0; }
   .post-nav { grid-template-columns: 1fr 1fr; }
