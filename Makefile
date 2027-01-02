@@ -6,7 +6,8 @@
 #   src/drafts/                 private drafts, not in Git, shown only by `make preview`
 #   images/, files/             copied as-is (pictures, PDFs, ...)
 #
-# Output goes to docs/ (GitHub Pages: Settings → Pages → Deploy from branch → main /docs).
+# Output goes to docs/. Pushing a change in docs/ to master publishes it
+# (.github/workflows/pages.yml; Settings → Pages → Source → GitHub Actions).
 # scripts/build_index.py reads each post's front matter and writes the lists,
 # previous/next links and per-post options into .build/.
 # ---------------------------------------------------------------------------
@@ -64,7 +65,7 @@ define post
 	  -o $(@F) $(CURDIR)/$<
 endef
 
-.PHONY: all clean serve preview help
+.PHONY: all clean serve preview new publish help
 all: $(PAGES_HTML) $(POSTS_HTML) $(POSTNB_HTML) $(DRAFT_HTML) $(DRAFTNB_HTML) \
      $(STATIC_OUT) $(OUT)/.nojekyll
 
@@ -103,6 +104,15 @@ serve: all
 preview:
 	$(MAKE) serve PREVIEW=1
 
+# Start a draft: make new name=langevin [title="Langevin 筆記"]
+new:
+	@$(PYTHON) scripts/post.py new "$(name)" "$(title)"
+
+# Move a draft to src/posts/ dated today, then build. Commit and push yourself.
+publish:
+	@$(PYTHON) scripts/post.py publish "$(name)"
+	@$(MAKE) all
+
 # Deletes the generated files (docs/ and .build/). Sources are not touched.
 clean:
 	rm -rf docs .build
@@ -111,4 +121,6 @@ help:
 	@echo "make           build the site into docs/"
 	@echo "make serve     build, then preview at http://localhost:8000"
 	@echo "make preview   same, including drafts (output in .build/, not docs/)"
+	@echo "make new name=x [title=...]   start a draft in src/drafts/"
+	@echo "make publish name=x           move a draft to src/posts/ and build"
 	@echo "make clean     delete docs/ and .build/ (generated files only)"
